@@ -314,5 +314,15 @@ const root = path.resolve(__dirname, '..');
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('.mobile-nav-toggle').getAttribute('aria-expanded'), 'false');
     console.log('Passed mobile menu open and Escape checks.');
+    await page.goto('http://mye.test/hunger-games-sunrise-on-the-reaping/index.html');
+    await page.waitForSelector('.lesson-help__trigger');
+    await page.locator('details.lesson-section').first().evaluate((section) => { section.open = true; });
+    await page.locator('.lesson-help__trigger').click();
+    assert.equal(await page.locator('.lesson-help__trigger').getAttribute('aria-pressed'), 'true');
+    await page.locator('.question-text').first().click();
+    await page.waitForSelector('.lesson-help__popup:not([hidden])');
+    assert.equal(await page.locator('.lesson-help__popup .lesson-help__original').count(), 1);
+    assert((await page.locator('.lesson-help__external').getAttribute('href')).includes('translate.google.com'));
+    console.log('Passed learner-safe Need Help translation controls.');
   } finally { await browser.close(); }
 })().catch((error) => { console.error(error); process.exitCode = 1; });

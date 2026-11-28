@@ -756,6 +756,12 @@ if (document.querySelector(".writing-card")) {
   exportsScript.async = false;
   document.body.appendChild(exportsScript);
 }
+if (document.querySelector(".activity-page.lesson-page")) {
+  const helpScript = document.createElement("script");
+  helpScript.src = new URL("lesson-help.js", pageMotionSource).href;
+  helpScript.async = false;
+  document.body.appendChild(helpScript);
+}
 
 setTimeout(() => {
   if (!location.pathname.includes("/se7en/")) return;
