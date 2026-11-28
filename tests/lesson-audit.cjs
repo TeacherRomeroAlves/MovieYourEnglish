@@ -236,28 +236,28 @@ const root = path.resolve(__dirname, '..');
     console.log('Passed report prompt check.');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('http://mye.test/movies.html');
-    await page.waitForFunction(() => document.querySelectorAll('.featured-slide').length === 4);
+    await page.waitForFunction(() => document.querySelectorAll('.featured-slide').length === 5);
     assert.equal(await page.locator('.featured-slide[aria-hidden="false"]').count(), 1);
-    assert.equal(await page.locator('.featured-pause').count(), 0);
+    assert.equal(await page.locator('.featured-pause').count(), 1);
     assert.equal(await page.locator('.featured-timer').count(), 1);
     await page.locator('[data-featured-slide="0"]').click();
     await page.locator('.featured-next').click();
-    assert.equal(await page.locator('.featured-slide.is-active .activity-link').getAttribute('href'), './toy-story-5/index.html');
-    await page.locator('.featured-previous').click();
     assert.equal(await page.locator('.featured-slide.is-active .activity-link').getAttribute('href'), './odyssey/index.html');
     await page.locator('.featured-previous').click();
+    assert.equal(await page.locator('.featured-slide.is-active .activity-link').getAttribute('href'), './hunger-games-sunrise-on-the-reaping/index.html');
+    await page.locator('.featured-previous').click();
     assert.equal(await page.locator('.featured-slide.is-active .activity-link').getAttribute('href'), './spider-man-brand-new-day/index.html');
-    assert.equal(await page.locator('.featured-slide[inert]').count(), 3);
+    assert.equal(await page.locator('.featured-slide[inert]').count(), 4);
     // A hovered card and a focused Next button must not stop automatic rotation.
     await page.locator('[data-featured-slide="0"]').click();
     await page.locator('.featured-next').focus();
     await page.locator('.featured-next').hover();
-    await page.waitForFunction(() => document.querySelector('.featured-slide.is-active .activity-link')?.getAttribute('href') === './toy-story-5/index.html', null, { timeout: 6000 });
+    await page.waitForFunction(() => document.querySelector('.featured-slide.is-active .activity-link')?.getAttribute('href') === './odyssey/index.html', null, { timeout: 6000 });
     const fraction = await page.locator('.featured-timer span').evaluate(node => getComputedStyle(node).animationName);
     assert.equal(fraction, 'featured-countdown');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     assert.equal(await page.locator('.featured-timer').isVisible(), false);
-    for (let index = 0; index < 4; index++) {
+    for (let index = 0; index < 5; index++) {
       await page.locator(`[data-featured-slide="${index}"]`).click();
       const fits = await page.locator('.featured-slide.is-active').evaluate((slide) => {
         const actions = slide.querySelector('.hero-actions').getBoundingClientRect();
@@ -266,7 +266,7 @@ const root = path.resolve(__dirname, '..');
       });
       assert(fits, 'Mobile featured content and controls fit');
     }
-    console.log('Passed four-card order, previous/next wrapping, progress timer, continuous rotation, reduced motion, and mobile layout.');
+    console.log('Passed five-card order, previous/next wrapping, progress timer, pause control, continuous rotation, reduced motion, and mobile layout.');
     assert.equal(await page.locator('#poster-carousel .movie-tile[data-year=""]').count(), 0, 'Every movie has a release year');
     await page.locator('.movie-filter-panel').evaluate((panel) => { panel.open = true; });
     assert.equal(await page.locator('#movie-filter-order').inputValue(), 'random');
@@ -274,7 +274,7 @@ const root = path.resolve(__dirname, '..');
     const originalShuffle = await page.locator('#poster-carousel .movie-poster-link').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
     await page.locator('#movie-filter-order').selectOption('recent');
     const newest = await page.locator('#poster-carousel .movie-poster-link').evaluateAll((links) => links.slice(0, 4).map((link) => link.getAttribute('href')));
-    assert.deepEqual(newest, ['./toy-story-5/index.html', './disclosure-day/index.html', './spider-man-brand-new-day/index.html', './ballad-of-songbirds-and-snakes/index.html']);
+    assert.deepEqual(newest, ['./hunger-games-sunrise-on-the-reaping/index.html', './toy-story-5/index.html', './disclosure-day/index.html', './spider-man-brand-new-day/index.html']);
     for (const mode of ['newest', 'oldest']) {
       await page.locator('#movie-filter-order').selectOption(mode);
       const years = await page.locator('#poster-carousel .movie-tile').evaluateAll((tiles) => tiles.map((tile) => Number(tile.dataset.year)));
@@ -293,6 +293,8 @@ const root = path.resolve(__dirname, '..');
     console.log('Passed random order, recently added, release-year ordering, and combined filters.');
     assert.equal(await page.locator('.family-row a[href="./spider-man-brand-new-day/index.html"]').count(), 1);
     assert.equal(await page.locator('.debate-row a[href="./disclosure-day/index.html"]').count(), 1);
+    assert.equal(await page.locator('.debate-row a[href="./hunger-games-sunrise-on-the-reaping/index.html"]').count(), 1);
+    assert.equal(await page.locator('.family-row a[href="./hunger-games-sunrise-on-the-reaping/index.html"]').count(), 0);
     assert.equal(await page.locator('.family-row a[href="./disclosure-day/index.html"]').count(), 0);
     assert.equal(await page.locator('.debate-row a[href="./spider-man-brand-new-day/index.html"]').count(), 0);
     assert.equal(await page.locator('.family-row a[href="./ballad-of-songbirds-and-snakes/index.html"]').count(), 0);

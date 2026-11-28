@@ -13,9 +13,12 @@ const movieLibraryEntries = [
   ["captain-america-brave-new-world", 2025], ["the-gorge", 2025], ["talk-to-me", 2023],
   ["barbie", 2023], ["oppenheimer", 2023], ["my-oxford-year", 2025], ["gladiator-2", 2024],
   ["fall-guy-elementary", 2024], ["obsession", 2026], ["about-time", 2013],
-  ["ballad-of-songbirds-and-snakes", 2023], ["spider-man-brand-new-day", 2026], ["disclosure-day", 2026], ["toy-story-5", 2026]
+  ["ballad-of-songbirds-and-snakes", 2023], ["spider-man-brand-new-day", 2026], ["disclosure-day", 2026], ["toy-story-5", 2026], ["hunger-games-sunrise-on-the-reaping", 2026]
 ];
 const movieLibraryMetadata = new Map(movieLibraryEntries.map(([slug, year], addedOrder) => [slug, { year, addedOrder }]));
+if (carousel && !carousel.querySelector('[href="./hunger-games-sunrise-on-the-reaping/index.html"]')) {
+  carousel.insertAdjacentHTML("beforeend", '<article class="movie-tile" data-level="elementary" data-genre="action adventure" data-platform="cinemas"><a href="./hunger-games-sunrise-on-the-reaping/index.html" class="movie-poster-link" data-content-warning="sunrise-mild"><img src="assets/hunger-games-sunrise-on-the-reaping-poster.webp" alt="The Hunger Games: Sunrise on the Reaping movie poster"><span class="content-warning-tag">Mild content warning</span><span class="play-overlay">&#9654;</span></a><div class="movie-meta"><h3>The Hunger Games: Sunrise on the Reaping</h3><p><span>Elementary</span> &middot; Action &middot; Adventure &middot; Cinemas</p></div></article>');
+}
 if (carousel && !carousel.querySelector('[href="./toy-story-5/index.html"]')) {
   carousel.insertAdjacentHTML("beforeend", '<article class="movie-tile" data-level="beginner" data-genre="animation comedy" data-platform="disney-plus"><a href="./toy-story-5/index.html" class="movie-poster-link"><img src="assets/toy-story-5-poster.webp" alt="Toy Story 5 movie poster"><span class="play-overlay">&#9654;</span></a><div class="movie-meta"><h3>Toy Story 5</h3><p><span>Beginner</span> &middot; Animation &middot; Comedy &middot; Disney+</p></div></article>');
 }
@@ -110,6 +113,7 @@ const landingPosterPool = [
     { title: "Disclosure Day", image: "assets/disclosure-day-poster.webp", href: "./disclosure-day/index.html" },
     { title: "Spider-Man: Brand New Day", image: "assets/spider-man-brand-new-day-poster.webp", href: "./spider-man-brand-new-day/index.html" },
     { title: "The Hunger Games: The Ballad of Songbirds & Snakes", image: "assets/ballad-of-songbirds-and-snakes-poster.webp", href: "./ballad-of-songbirds-and-snakes/index.html" },
+    { title: "The Hunger Games: Sunrise on the Reaping", image: "assets/hunger-games-sunrise-on-the-reaping-poster.webp", href: "./hunger-games-sunrise-on-the-reaping/index.html" },
 ];
 
 const backgroundCards = document.querySelectorAll(".saas-home .hero-card-back, .saas-home .hero-card-front");
@@ -349,6 +353,7 @@ if (carousel && !document.querySelector("#curated-movie-rows")) {
   curatedRows.querySelectorAll('[data-curated-row="debate"], [data-curated-row="family"]').forEach((row) => {
     row.insertAdjacentHTML("beforeend", '<a href="./toy-story-5/index.html" class="curated-movie-card"><img src="assets/toy-story-5-poster.webp" alt="Toy Story 5 movie poster"><span>Toy Story 5</span></a>');
     if (row.dataset.curatedRow === "debate") row.insertAdjacentHTML("beforeend", '<a href="./disclosure-day/index.html" class="curated-movie-card"><img src="assets/disclosure-day-poster.webp" alt="Disclosure Day movie poster"><span>Disclosure Day</span></a>');
+    if (row.dataset.curatedRow === "debate") row.insertAdjacentHTML("beforeend", '<a href="./hunger-games-sunrise-on-the-reaping/index.html" class="curated-movie-card" data-content-warning="sunrise-mild"><img src="assets/hunger-games-sunrise-on-the-reaping-poster.webp" alt="The Hunger Games: Sunrise on the Reaping movie poster"><span>The Hunger Games: Sunrise on the Reaping</span></a>');
     if (row.dataset.curatedRow === "family") row.insertAdjacentHTML("beforeend", '<a href="./spider-man-brand-new-day/index.html" class="curated-movie-card"><img src="assets/spider-man-brand-new-day-poster.webp" alt="Spider-Man: Brand New Day movie poster"><span>Spider-Man: Brand New Day</span></a>');
     if (row.dataset.curatedRow === "debate") row.insertAdjacentHTML("beforeend", '<a href="./ballad-of-songbirds-and-snakes/index.html" class="curated-movie-card" data-content-warning="ballad-mild"><img src="assets/ballad-of-songbirds-and-snakes-poster.webp" alt="The Hunger Games: The Ballad of Songbirds &amp; Snakes movie poster"><span>The Hunger Games: The Ballad of Songbirds &amp; Snakes</span></a>');
     row.insertAdjacentHTML("beforeend", '<a href="./about-time/index.html" class="curated-movie-card"><img src="assets/about-time-poster.webp" alt="About Time movie poster"><span>About Time</span></a>');
@@ -434,6 +439,10 @@ if (warningLinks.length) {
         warningDialog.querySelector("h2").textContent = "The Hunger Games: The Ballad of Songbirds & Snakes";
         warningDialog.querySelector(".eyebrow").textContent = "Mild content warning";
         warningDialog.querySelector("p:not(.eyebrow)").textContent = "This movie includes violent scenes. Viewer discretion is advised.";
+      } else if (link.dataset.contentWarning === "sunrise-mild") {
+        warningDialog.querySelector("h2").textContent = "The Hunger Games: Sunrise on the Reaping";
+        warningDialog.querySelector(".eyebrow").textContent = "Mild content warning";
+        warningDialog.querySelector("p:not(.eyebrow)").textContent = "This movie includes violence and upsetting scenes.";
       } else {
         warningDialog.querySelector(".eyebrow").textContent = "Content note";
       }

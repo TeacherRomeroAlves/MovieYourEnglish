@@ -1,5 +1,6 @@
 (function () {
   const lessons = [
+    ["hunger-games-sunrise-on-the-reaping", "hunger-games-sunrise-on-the-reaping", "The Hunger Games: Sunrise on the Reaping", "Elementary", "assets/hunger-games-sunrise-on-the-reaping-poster.webp"],
     ["toy-story-5", "toy-story-5", "Toy Story 5", "Beginner", "assets/toy-story-5-poster.webp"],
     ["disclosure-day", "disclosure-day", "Disclosure Day", "Pre-Intermediate", "assets/disclosure-day-poster.webp"],
     ["spider-man-brand-new-day", "spider-man-brand-new-day", "Spider-Man: Brand New Day", "Elementary", "assets/spider-man-brand-new-day-poster.webp"],
