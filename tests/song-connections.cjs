@@ -36,6 +36,23 @@ const root = path.resolve(__dirname, '..');
       assert.equal(await page.locator('.lesson-print-export .song-connection-card').count(), 0);
       assert.equal(await page.locator('.lesson-print-section').count(), 3);
     }
-    console.log('Passed song links, placement, local thumbnails, mobile/tablet/desktop fit, button contrast, and worksheet exclusion.');
+    for (const [slug, related] of [['ballad-of-songbirds-and-snakes', '../hunger-games-sunrise-on-the-reaping/index.html'], ['hunger-games-sunrise-on-the-reaping', '../ballad-of-songbirds-and-snakes/index.html']]) {
+      await page.goto(`http://mye.test/${slug}/index.html`);
+      await page.waitForFunction(() => !!document.querySelector('[data-print-lesson]'));
+      await page.locator('.writing-card').evaluate(node => { node.closest('details').open = true; });
+      const card = page.locator('.movie-connection-card');
+      assert.equal(await card.count(), 1);
+      assert.equal(await card.evaluate((node) => Boolean(node.previousElementSibling?.querySelector('.writing-card'))), true, 'Card follows the writing and speaking area');
+      assert.equal(await card.locator('a').getAttribute('href'), related);
+      for (const width of [390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        await card.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => { const image = document.querySelector('.movie-connection-poster'); return image.complete && image.naturalWidth > 0; });
+        assert(await card.evaluate(node => node.scrollWidth <= node.clientWidth + 1), `${slug}: related-movie card fits at ${width}px`);
+      }
+      await page.evaluate(() => { window.print = () => {}; document.querySelector('[data-print-lesson]').click(); });
+      assert.equal(await page.locator('.lesson-print-export .movie-connection-card').count(), 0);
+    }
+    console.log('Passed song and related-movie links, placement, local images, responsive fit, and worksheet exclusion.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
